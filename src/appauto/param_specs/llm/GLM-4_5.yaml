@@ -1,0 +1,56 @@
+# GLM-4.5.yaml
+common:
+  served-model-name: "GLM-4.5-INT4-merged"
+  host: "0.0.0.0"
+  port: 30000
+  model-path: "/mnt/data/models/GLM-4.5-GPU-weight"
+  attention-backend: "triton"
+  chunked-prefill-size: 4096
+  amx-method: "AMXINT4"
+  trust-remote-code: true
+  mem-fraction-static: 0.9
+  disable-shared-experts-fusion: true
+  enable-mixed-chunk: true
+  amx-weight-path: "/mnt/data/models/GLM-4.5-INT4-merged"  
+
+performance:
+  1:
+    max-total-tokens: 37000
+    tensor-parallel-size: 1
+    max-running-requests: 37
+    num-gpu-experts: 5
+    dp: 1
+    cpuinfer: 90
+    enable-defer: true
+  8:  
+    max-total-tokens: 37000
+    tensor-parallel-size: 8
+    max-running-requests: 37
+    num-gpu-experts: 160
+    dp: 2
+    enable-dp-attention: true
+    cpuinfer: 90
+    enable-defer: true
+
+correctness:
+  1:
+    max-total-tokens: 50000
+    tensor-parallel-size: 1
+    max-running-requests: 50
+    num-gpu-experts: 10
+    tool-call-parser: "glm45"
+    cpuinfer: 80
+  2:
+    max-total-tokens: 50000
+    tensor-parallel-size: 2
+    max-running-requests: 50
+    num-gpu-experts: 50
+    tool-call-parser: "glm45"
+    cpuinfer: 80
+  8:
+    max-total-tokens: 50000
+    tensor-parallel-size: 8
+    max-running-requests: 50
+    num-gpu-experts: 160
+    tool-call-parser: "glm45"
+    cpuinfer: 80

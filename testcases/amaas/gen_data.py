@@ -9,8 +9,9 @@ logger = LoggingConfig.get_logger()
 
 @dataclass
 class DefaultParams:
-    ip: str = TEST_DATA_DICT.get("amaas_ip", "117.133.60.227")
+    ip: str = TEST_DATA_DICT.get("amaas_ip", "192.168.110.21")
     port: str = TEST_DATA_DICT.get("amaas_port", "10001")
+    models = eval(TEST_DATA_DICT.get("model", "['GLM-4.5']"))
     tp = eval(TEST_DATA_DICT.get("tp", "[1, 2, 4, 8]"))
     wait_model_running_timeout_s: int = int(TEST_DATA_DICT.get("wait_model_running_timeout_s", 900))
     concurrency: int = int(TEST_DATA_DICT.get("concurrency", 2))
@@ -19,9 +20,10 @@ class DefaultParams:
     model_name: str = TEST_DATA_DICT.get("model_name", "Qwen2.5-7B-Instruct")
     max_nb_chars: int = int(TEST_DATA_DICT.get("max_nb_chars", "512"))
     scene_loop: int = int(TEST_DATA_DICT.get("scene_loop", "3"))
+    test_modes = eval(TEST_DATA_DICT.get("test_mode", "['correnctness', 'performance']"))
 
 
 assert DefaultParams.ip
 
 
-amaas = AMaaS(DefaultParams.ip, DefaultParams.port)
+#amaas = AMaaS(DefaultParams.ip, DefaultParams.port)

@@ -11,3 +11,11 @@ class TestAMaaSNodeCli:
     def test_nic_mac_addr(self):
         logger.info(amaas.cli.nic_mac_addr)
         assert amaas.cli.nic_mac_addr == "18:9B:A5:84:D4:80"
+
+    def test_amaas_model():
+        # start model
+        params = amaas.cli.ftransformers.model_params("GLM-4.5", "llm", 1, "performance")
+        logger.info(params)
+        rc, res, err = amaas.cli.ftransformers.start_model("GLM-4.5", "llm", 1, "performance")
+        if not rc:
+            logger.info("rc is 0")

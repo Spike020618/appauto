@@ -4,12 +4,16 @@ from appauto.manager.client_manager import BaseLinux
 from appauto.manager.utils_manager.format_output import remove_line_break
 
 from .components.docker import AMaaSDocker
+from .components.ftransformers import AMaaSFtransformers, AMaaSSglang
 
 
 class AMaaSNodeCli(BaseLinux):
     def __init__(self, mgt_ip, ssh_user="qujing", ssh_password="madsys123", ssh_port=22):
         self.docker = AMaaSDocker(mgt_ip, ssh_user, ssh_password, ssh_port)
         super().__init__(mgt_ip, ssh_user, ssh_password, ssh_port)
+
+        self.ftransformers = AMaaSFtransformers(self.docker)
+        self.sglang = AMaaSSglang(self.docker)
 
     @cached_property
     def nic_mac_addr(self) -> str:
@@ -21,8 +25,8 @@ class AMaaSNodeCli(BaseLinux):
 
         return remove_line_break(res)
 
-    def have_pid(self, pid: int) -> bool:
-        cmd = f"docker exec zhiwen-ames ps -p {pid} "
+    def cnt_have_pid(self, ctn: str, pid: int) -> bool:
+        cmd = f"docker exec {ctn} ps -p {pid} "
         rc, _, _ = self.run(cmd)
 
         return not rc

@@ -116,3 +116,8 @@ class AMaaSDocker(BaseLinux):
 
         except Exception as e:
             return "unknown"
+    
+    def run_cnt_cmd(self, ctn_name, cmd):
+        full_cmd = f"docker exec {ctn_name} {cmd}"
+        rc, res, err = self.run(full_cmd)
+        return rc, res, err
